@@ -8,6 +8,7 @@ const AnecdoteList = () => {
   return (
     <>
       {anecdotes
+        .toSorted((a, b) => b.votes - a.votes)
         .map(anecdote => (
           <div key={anecdote.id}>
             <Anecdote anecdote={anecdote} />
