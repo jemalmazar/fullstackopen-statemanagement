@@ -1,22 +1,33 @@
+import { useStatistics } from '../store'
+
+import StatisticsLine from './StatisticsLine'
+
 const Statistics = () => {
-  const good = 0
-  const neutral = 0
-  const bad = 0
-  const all = 0
-  const average = 0
-  const positive = 0
+  // state values are destructured from store custom hook function
+  const { good, neutral, bad, all, score } = useStatistics()
+  const average = all === 0 ? 0 : score/all
+  const positive = all === 0 ? 0 : (good/all) * 100
   
+  if (all <= 0) {
+    return (
+      <div>
+        <h2>statistics</h2>
+        <p>no feedback given</p>
+      </div>
+    )
+  }
+
   return (
     <div>
       <h2>statistics</h2>
       <table>
         <tbody>
-          <tr><td>good</td><td>{good}</td></tr>
-          <tr><td>neutral</td><td>{neutral}</td></tr>
-          <tr><td>bad</td><td>{bad}</td></tr>
-          <tr><td>all</td><td>{all}</td></tr>
-          <tr><td>average</td><td>{average}</td></tr>
-          <tr><td>positive</td><td>{positive}</td></tr>
+          <StatisticsLine text ='good' value={good}/>
+          <StatisticsLine text ='neutral' value={neutral}/>
+          <StatisticsLine text ='bad' value={bad}/>
+          <StatisticsLine text ='all' value={all}/>
+          <StatisticsLine text ='average' value={average}/>
+          <StatisticsLine text ='positive' value={positive}/>
         </tbody>
       </table>
     </div>
