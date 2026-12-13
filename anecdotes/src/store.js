@@ -1,4 +1,3 @@
-
 import { create } from 'zustand'
 
 const anecdotesAtStart = [
@@ -10,7 +9,7 @@ const anecdotesAtStart = [
   'Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.'
 ]
 
-const getId = () => (100000 * Math.random()).toFixed(0)
+const getId = () => Math.floor(100000 * Math.random())
 
 const asObject = anecdote => ({
   content: anecdote,
@@ -35,4 +34,4 @@ const useAnecdoteStore = create((set) => ({
 }))
 
 export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes)
-export const useAnecdotesControls = () => useAnecdoteStore(state => state.actions)
+export const useAnecdotesActions = () => useAnecdoteStore(state => state.actions)
